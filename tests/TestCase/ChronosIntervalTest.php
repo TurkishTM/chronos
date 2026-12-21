@@ -75,6 +75,20 @@ class ChronosIntervalTest extends TestCase
         $this->assertSame(1, $interval->d);
     }
 
+    public function testNativeMetadataProperties(): void
+    {
+        $interval = ChronosInterval::createFromDateString('1 day');
+        $this->assertTrue($interval->from_string);
+        $this->assertSame('1 day', $interval->date_string);
+        $this->assertTrue(isset($interval->from_string));
+        $this->assertTrue(isset($interval->date_string));
+
+        $interval = ChronosInterval::create('P1D');
+        $this->assertFalse($interval->from_string);
+        $this->assertNull($interval->date_string);
+        $this->assertFalse(isset($interval->date_string));
+    }
+
     public function testToNative(): void
     {
         $interval = ChronosInterval::create('P1Y');

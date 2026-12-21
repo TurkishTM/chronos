@@ -96,6 +96,20 @@ class ChronosInterval implements Stringable
         get => $this->interval->days;
     }
 
+    /**
+     * Whether the interval was created from a date string
+     */
+    public bool $from_string {
+        get => get_object_vars($this->interval)['from_string'];
+    }
+
+    /**
+     * The date string the interval was created from, if any
+     */
+    public ?string $date_string {
+        get => get_object_vars($this->interval)['date_string'] ?? null;
+    }
+
     // phpcs:enable
 
     /**
